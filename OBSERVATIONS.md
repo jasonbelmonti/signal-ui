@@ -20,3 +20,4 @@
 - Current loader preference is a square-framed, faster mechanical loop with a small settle jolt and a reusable legendless mini variant that can sit inline with text.
 - User notices small alignment drift quickly and prefers motion components to be geometrically centered rather than visually "close enough."
 - When building new effect work in a separate git worktree, check whether the main worktree carries uncommitted visual-system changes first; syncing those files can matter more than starting from clean `HEAD`.
+- `agent-console` is an Electrobun app with a Vite-powered React 18 renderer, so `agent-ui` should be packaged as a consumable ESM library with an explicit CSS entrypoint and React peer deps instead of as a Bun-only source package.
