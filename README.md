@@ -2,6 +2,12 @@
 
 Signal-driven React and Ant Design UI package for desktop apps.
 
+## Design Docs
+
+- [`docs/ide-workspace-foundation.md`](docs/ide-workspace-foundation.md) outlines
+  the planned IDE-style workspace foundation, including layout architecture,
+  theme integration, chrome primitives, and acceptance criteria.
+
 ## Development
 
 ```bash
