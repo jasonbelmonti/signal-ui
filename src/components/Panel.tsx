@@ -2,9 +2,18 @@ import { Card } from "antd";
 import type { CardProps } from "antd";
 import type { CSSProperties } from "react";
 
+import { joinClassNames } from "../utils/joinClassNames.js";
+import { PanelRevealCanvas } from "./panel/PanelRevealCanvas.js";
+import { usePanelRevealState } from "./panel/usePanelRevealState.js";
+
 export type PanelCutCorner = "accent" | "notch";
 export type PanelCutCornerPreset = "tactical" | "architectural";
 export type PanelFrame = "reticle";
+export type PanelSurface = "glass";
+export type PanelReveal = "holographic";
+export type PanelRevealIntro = "point";
+export type PanelRevealOutro = "point";
+export type PanelRevealState = "open" | "closed" | "hidden";
 
 export type PanelCutCornerPlacement =
   | "top-left"
@@ -21,6 +30,14 @@ export interface PanelProps extends CardProps {
   frame?: PanelFrame;
   frameColor?: string;
   frameSize?: number | string;
+  surface?: PanelSurface;
+  surfaceColor?: string;
+  surfaceBlur?: number | string;
+  reveal?: PanelReveal;
+  revealColor?: string;
+  revealIntro?: PanelRevealIntro;
+  revealOutro?: PanelRevealOutro;
+  revealState?: PanelRevealState;
 }
 
 type PanelStyle = CSSProperties & {
@@ -28,6 +45,20 @@ type PanelStyle = CSSProperties & {
   "--signal-ui-panel-cut-size"?: string;
   "--signal-ui-panel-reticle-color"?: string;
   "--signal-ui-panel-reticle-size"?: string;
+  "--signal-ui-panel-reveal-color"?: string;
+  "--signal-ui-panel-surface-blur"?: string;
+  "--signal-ui-panel-surface-color"?: string;
+};
+
+type PanelShellStyle = CSSProperties & {
+  "--signal-ui-panel-reveal-color"?: string;
+};
+
+type PanelCardRevealAttributes = {
+  "aria-hidden"?: true;
+  "data-signal-ui-panel-reveal-phase"?: string;
+  "data-signal-ui-panel-reveal-state"?: PanelRevealState;
+  inert?: true;
 };
 
 type PanelCutCornerPresetDefinition = {
@@ -52,18 +83,6 @@ export const panelCutCornerPresets = {
   },
 } satisfies Record<PanelCutCornerPreset, PanelCutCornerPresetDefinition>;
 
-function toCssLength(value: PanelProps["cutCornerSize"]) {
-  if (value === undefined) {
-    return undefined;
-  }
-
-  return typeof value === "number" ? `${value}px` : value;
-}
-
-function joinClassNames(...classNames: Array<string | undefined>) {
-  return classNames.filter(Boolean).join(" ");
-}
-
 export function Panel({
   className,
   cutCorner,
@@ -74,6 +93,14 @@ export function Panel({
   frame,
   frameColor,
   frameSize,
+  surface,
+  surfaceColor,
+  surfaceBlur,
+  reveal,
+  revealColor,
+  revealIntro,
+  revealOutro,
+  revealState = "open",
   style,
   ...cardProps
 }: PanelProps) {
@@ -82,6 +109,14 @@ export function Panel({
   const resolvedCutCornerColor = cutCornerColor ?? preset?.cutCornerColor ?? "var(--signal-ui-primary)";
   const resolvedCutCornerPlacement = cutCornerPlacement ?? preset?.cutCornerPlacement ?? "top-right";
   const resolvedCutCornerSize = cutCornerSize ?? preset?.cutCornerSize ?? 26;
+  const resolvedSurfaceColor = surfaceColor ?? frameColor ?? resolvedCutCornerColor;
+  const resolvedRevealColor = revealColor ?? resolvedSurfaceColor;
+  const { renderedRevealState, revealPhase } = usePanelRevealState({
+    reveal,
+    revealIntro,
+    revealOutro,
+    revealState,
+  });
   const panelStyle: PanelStyle = {
     ...style,
     ...(resolvedCutCorner
@@ -96,19 +131,69 @@ export function Panel({
           "--signal-ui-panel-reticle-size": toCssLength(frameSize) ?? "28px",
         }
       : {}),
+    ...(surface === "glass"
+      ? {
+          "--signal-ui-panel-surface-color": resolvedSurfaceColor,
+          "--signal-ui-panel-surface-blur": toCssLength(surfaceBlur) ?? "30px",
+        }
+      : {}),
+    ...(reveal === "holographic"
+      ? {
+          "--signal-ui-panel-reveal-color": resolvedRevealColor,
+        }
+      : {}),
   };
-
-  return (
+  const revealCardAttributes: PanelCardRevealAttributes =
+    reveal === "holographic"
+      ? {
+          "aria-hidden": renderedRevealState === "hidden" ? true : undefined,
+          "data-signal-ui-panel-reveal-phase": revealPhase,
+          "data-signal-ui-panel-reveal-state": renderedRevealState,
+          inert: renderedRevealState === "hidden" ? true : undefined,
+        }
+      : {};
+  const panelCard = (
     <Card
       {...cardProps}
+      {...revealCardAttributes}
       className={joinClassNames(
         "signal-ui-panel",
-        frame ? `signal-ui-panel--frame-${frame}` : undefined,
-        resolvedCutCorner ? `signal-ui-panel--cut-${resolvedCutCorner}` : undefined,
-        resolvedCutCorner ? `signal-ui-panel--corner-${resolvedCutCornerPlacement}` : undefined,
+        frame && `signal-ui-panel--frame-${frame}`,
+        surface && `signal-ui-panel--surface-${surface}`,
+        resolvedCutCorner && `signal-ui-panel--cut-${resolvedCutCorner}`,
+        resolvedCutCorner && `signal-ui-panel--corner-${resolvedCutCornerPlacement}`,
+        reveal && `signal-ui-panel--reveal-${reveal}`,
         className,
       )}
       style={panelStyle}
     />
   );
+
+  if (reveal !== "holographic") {
+    return panelCard;
+  }
+
+  const shellStyle: PanelShellStyle = {
+    "--signal-ui-panel-reveal-color": panelStyle["--signal-ui-panel-reveal-color"],
+  };
+
+  return (
+    <div
+      className="signal-ui-panel-shell signal-ui-panel-shell--reveal-holographic"
+      data-signal-ui-panel-reveal-phase={revealPhase}
+      data-signal-ui-panel-reveal-state={renderedRevealState}
+      style={shellStyle}
+    >
+      <PanelRevealCanvas revealPhase={revealPhase} revealState={renderedRevealState} />
+      {panelCard}
+    </div>
+  );
+}
+
+function toCssLength(value: number | string | undefined) {
+  if (value === undefined) {
+    return undefined;
+  }
+
+  return typeof value === "number" ? `${value}px` : value;
 }

@@ -50,7 +50,12 @@ export type {
   PanelCutCornerPlacement,
   PanelCutCornerPreset,
   PanelFrame,
+  PanelReveal,
+  PanelRevealIntro,
+  PanelRevealOutro,
+  PanelRevealState,
   PanelProps,
+  PanelSurface,
 } from "./components/Panel.js";
 export type {
   SignalChatAttachment,
