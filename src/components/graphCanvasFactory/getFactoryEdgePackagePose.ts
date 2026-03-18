@@ -1,0 +1,46 @@
+import type { FactoryEdgePackage } from "./factoryGraphTypes.js";
+
+const EDGE_PACKAGE_PROGRESS_INSET = 0.045;
+
+function clamp(value: number, min: number, max: number) {
+  return Math.min(max, Math.max(min, value));
+}
+
+export interface FactoryEdgePackagePose extends FactoryEdgePackage {
+  angle: number;
+  x: number;
+  y: number;
+}
+
+export function getFactoryEdgePackagePoses(
+  pathElement: SVGPathElement,
+  packages: FactoryEdgePackage[],
+): FactoryEdgePackagePose[] {
+  if (typeof pathElement.getTotalLength !== "function" || typeof pathElement.getPointAtLength !== "function") {
+    return [];
+  }
+
+  const totalLength = pathElement.getTotalLength();
+
+  if (!Number.isFinite(totalLength) || totalLength <= 0) {
+    return [];
+  }
+
+  const tangentDistance = Math.min(totalLength * 0.08, Math.max(6, totalLength * 0.01));
+
+  return packages.map((pkg) => {
+    const progress = clamp(pkg.progress, EDGE_PACKAGE_PROGRESS_INSET, 1 - EDGE_PACKAGE_PROGRESS_INSET);
+    const length = totalLength * progress;
+    const point = pathElement.getPointAtLength(length);
+    const behind = pathElement.getPointAtLength(Math.max(0, length - tangentDistance));
+    const ahead = pathElement.getPointAtLength(Math.min(totalLength, length + tangentDistance));
+    const angle = (Math.atan2(ahead.y - behind.y, ahead.x - behind.x) * 180) / Math.PI;
+
+    return {
+      ...pkg,
+      angle,
+      x: point.x,
+      y: point.y,
+    };
+  });
+}

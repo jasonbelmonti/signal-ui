@@ -1,0 +1,497 @@
+.factory-graph-story__hero.ant-card,
+.factory-graph-story__canvas-card.ant-card {
+  border-color: rgba(255, 214, 155, 0.14);
+  background:
+    radial-gradient(circle at top left, rgba(242, 180, 80, 0.12), transparent 30%),
+    linear-gradient(180deg, rgba(255, 255, 255, 0.03), transparent 50%),
+    rgba(12, 8, 5, 0.96);
+  box-shadow:
+    inset 0 0 0 1px rgba(255, 255, 255, 0.025),
+    0 18px 48px rgba(0, 0, 0, 0.22);
+}
+
+.factory-graph-story__eyebrow {
+  color: rgba(247, 198, 108, 0.92);
+  display: block;
+  font-size: 11px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+}
+
+.factory-graph-story__copy {
+  color: rgba(255, 232, 194, 0.78);
+  margin: 0;
+  max-width: 900px;
+}
+
+.factory-graph-canvas {
+  --factory-graph-amber: #f7c66c;
+  --factory-graph-amber-soft: rgba(247, 198, 108, 0.32);
+  --factory-graph-belt: rgba(26, 19, 12, 0.98);
+  --factory-graph-brass: #d1973d;
+  --factory-graph-ink: rgba(255, 236, 208, 0.9);
+  --factory-graph-muted: rgba(255, 226, 179, 0.56);
+  --factory-graph-panel: rgba(22, 15, 10, 0.98);
+  --factory-graph-panel-soft: rgba(36, 25, 16, 0.92);
+  --factory-graph-shadow: rgba(0, 0, 0, 0.38);
+  --factory-node-accent: #7bdba5;
+  --factory-node-lamp: #7bdba5;
+}
+
+.factory-graph-canvas .signal-ui-graph-canvas__surface.react-flow {
+  border: 1px solid rgba(255, 214, 155, 0.14);
+  background:
+    radial-gradient(circle at top, rgba(242, 180, 80, 0.1), transparent 34%),
+    linear-gradient(180deg, rgba(255, 255, 255, 0.03), transparent 34%),
+    linear-gradient(180deg, rgba(255, 214, 155, 0.04), transparent 72%),
+    #0b0705;
+  box-shadow:
+    inset 0 0 0 1px rgba(255, 255, 255, 0.025),
+    0 18px 48px rgba(0, 0, 0, 0.24);
+}
+
+.factory-graph-canvas .signal-ui-graph-canvas__surface::before {
+  background:
+    linear-gradient(90deg, rgba(255, 214, 155, 0.04) 1px, transparent 1px),
+    linear-gradient(rgba(255, 214, 155, 0.04) 1px, transparent 1px);
+  background-size: 48px 48px;
+  mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0.68), transparent 94%);
+  opacity: 0.24;
+}
+
+.factory-graph-canvas .signal-ui-graph-canvas__surface::after {
+  background:
+    linear-gradient(180deg, transparent, rgba(0, 0, 0, 0.18) 66%, rgba(0, 0, 0, 0.42)),
+    repeating-linear-gradient(
+      90deg,
+      transparent 0,
+      transparent 82px,
+      rgba(255, 214, 155, 0.06) 82px,
+      rgba(255, 214, 155, 0.06) 84px
+    );
+  opacity: 0.78;
+}
+
+.factory-graph-canvas .signal-ui-graph-canvas__background-pattern.lines line {
+  stroke: rgba(255, 214, 155, 0.1);
+}
+
+.factory-graph-canvas .signal-ui-graph-canvas__surface .react-flow__controls,
+.factory-graph-canvas .signal-ui-graph-canvas__surface .react-flow__minimap {
+  border-color: rgba(255, 214, 155, 0.16);
+  background: rgba(17, 11, 7, 0.92);
+}
+
+.factory-graph-canvas .signal-ui-graph-canvas__surface .react-flow__controls-button {
+  color: rgba(255, 232, 194, 0.84);
+}
+
+.factory-graph-canvas .signal-ui-graph-canvas__surface .react-flow__controls-button:hover,
+.factory-graph-canvas .signal-ui-graph-canvas__surface .react-flow__controls-button:focus-visible {
+  background: rgba(247, 198, 108, 0.14);
+  color: rgba(255, 236, 208, 0.96);
+}
+
+.factory-graph-node {
+  position: relative;
+  width: 250px;
+  border: 1px solid rgba(255, 214, 155, 0.16);
+  border-radius: 18px 18px 12px 12px;
+  padding: 14px 16px 12px;
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.045), transparent 26%),
+    linear-gradient(180deg, rgba(247, 198, 108, 0.08), transparent 62%),
+    var(--factory-graph-panel);
+  box-shadow:
+    inset 0 0 0 1px rgba(255, 255, 255, 0.025),
+    inset 0 -14px 24px rgba(0, 0, 0, 0.18),
+    0 18px 22px rgba(0, 0, 0, 0.18);
+  color: var(--factory-graph-ink);
+}
+
+.factory-graph-node::before {
+  content: "";
+  position: absolute;
+  inset: 11px 11px auto;
+  height: 12px;
+  border-radius: 999px;
+  background:
+    radial-gradient(circle at left, var(--factory-node-accent), transparent 24%),
+    repeating-linear-gradient(
+      90deg,
+      rgba(255, 214, 155, 0.18) 0,
+      rgba(255, 214, 155, 0.18) 5px,
+      transparent 5px,
+      transparent 14px
+    );
+  opacity: 0.45;
+  pointer-events: none;
+}
+
+.factory-graph-node__cap {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 14px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid rgba(255, 214, 155, 0.12);
+}
+
+.factory-graph-node__serial {
+  color: rgba(255, 214, 155, 0.72);
+  font-family: var(--signal-ui-font-ui);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  line-height: 1;
+  text-transform: uppercase;
+}
+
+.factory-graph-node__lamp {
+  width: 14px;
+  height: 14px;
+  border: 1px solid rgba(0, 0, 0, 0.42);
+  border-radius: 999px;
+  background: var(--factory-node-lamp);
+  box-shadow:
+    0 0 0 1px rgba(255, 255, 255, 0.05),
+    0 0 16px color-mix(in srgb, var(--factory-node-lamp) 65%, transparent);
+}
+
+.factory-graph-node__body {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.factory-graph-node__eyebrow {
+  color: color-mix(in srgb, var(--factory-node-accent) 76%, white 14%);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  line-height: 1;
+  text-transform: uppercase;
+}
+
+.factory-graph-node__title-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.factory-graph-node__title {
+  font-family: var(--signal-ui-font-display);
+  font-size: 18px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  line-height: 1.05;
+  text-transform: uppercase;
+}
+
+.factory-graph-node__status {
+  flex: none;
+  min-width: 52px;
+  padding: 0.34rem 0.46rem 0.28rem;
+  border: 1px solid color-mix(in srgb, var(--factory-node-accent) 34%, transparent);
+  border-radius: 999px;
+  color: color-mix(in srgb, var(--factory-node-accent) 82%, white 12%);
+  background: color-mix(in srgb, var(--factory-node-accent) 12%, transparent);
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  line-height: 1;
+  text-align: center;
+  text-transform: uppercase;
+}
+
+.factory-graph-node__detail {
+  color: var(--factory-graph-muted);
+  font-size: 10px;
+  letter-spacing: 0.08em;
+  line-height: 1.55;
+  text-transform: uppercase;
+}
+
+.factory-graph-node__metrics {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.factory-graph-node__metric {
+  padding: 10px 8px 8px;
+  border: 1px solid rgba(255, 214, 155, 0.1);
+  border-radius: 10px;
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.03), transparent 68%),
+    var(--factory-graph-panel-soft);
+}
+
+.factory-graph-node__metric--good {
+  border-color: rgba(123, 219, 165, 0.18);
+}
+
+.factory-graph-node__metric--warning {
+  border-color: rgba(240, 178, 93, 0.24);
+}
+
+.factory-graph-node__metric-value {
+  font-family: var(--signal-ui-font-display);
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  line-height: 1;
+  text-transform: uppercase;
+}
+
+.factory-graph-node__metric-label {
+  margin-top: 6px;
+  color: rgba(255, 214, 155, 0.54);
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  line-height: 1;
+  text-transform: uppercase;
+}
+
+.factory-graph-node__chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.factory-graph-node__chip {
+  padding: 0.26rem 0.5rem 0.2rem;
+  border: 1px solid rgba(255, 214, 155, 0.1);
+  border-radius: 999px;
+  background: rgba(255, 214, 155, 0.06);
+  color: rgba(255, 226, 179, 0.76);
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  line-height: 1;
+  text-transform: uppercase;
+}
+
+.factory-graph-node__ports {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 14px;
+  padding-top: 10px;
+  border-top: 1px solid rgba(255, 214, 155, 0.1);
+}
+
+.factory-graph-node__port {
+  color: rgba(255, 214, 155, 0.62);
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  line-height: 1;
+  text-transform: uppercase;
+}
+
+.factory-graph-node__handle {
+  width: 18px;
+  height: 18px;
+  border: 2px solid rgba(22, 15, 10, 0.95);
+  border-radius: 4px;
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.16), transparent 32%),
+    linear-gradient(135deg, color-mix(in srgb, var(--factory-node-accent) 46%, white 12%), transparent 80%),
+    rgba(92, 72, 46, 0.96);
+  box-shadow:
+    0 0 0 1px rgba(255, 214, 155, 0.08),
+    0 0 16px color-mix(in srgb, var(--factory-node-accent) 26%, transparent);
+}
+
+.factory-graph-node__handle--target {
+  left: -11px;
+}
+
+.factory-graph-node__handle--source {
+  right: -11px;
+}
+
+.factory-graph-node--idle {
+  --factory-node-accent: #92b9d8;
+  --factory-node-lamp: #92b9d8;
+}
+
+.factory-graph-node--running {
+  --factory-node-accent: #7bdba5;
+  --factory-node-lamp: #7bdba5;
+}
+
+.factory-graph-node--warning {
+  --factory-node-accent: #f0b25d;
+  --factory-node-lamp: #f0b25d;
+}
+
+.factory-graph-node--blocked {
+  --factory-node-accent: #ff7d6b;
+  --factory-node-lamp: #ff7d6b;
+}
+
+.factory-graph-canvas .react-flow__node.selected .factory-graph-node,
+.factory-graph-node--selected {
+  border-color: rgba(247, 198, 108, 0.32);
+  box-shadow:
+    inset 0 0 0 1px rgba(255, 255, 255, 0.04),
+    0 0 0 1px rgba(247, 198, 108, 0.18),
+    0 0 30px rgba(247, 198, 108, 0.18),
+    0 18px 22px rgba(0, 0, 0, 0.18);
+}
+
+.factory-graph-node--running .factory-graph-node__lamp,
+.factory-graph-node--warning .factory-graph-node__lamp {
+  animation: factory-status-pulse 1.8s ease-in-out infinite;
+}
+
+.factory-graph-node--warning .factory-graph-node__lamp {
+  animation-duration: 1.2s;
+}
+
+.factory-graph-edge__track {
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.factory-graph-edge__track--shadow {
+  stroke: rgba(0, 0, 0, 0.36);
+  stroke-width: 15px;
+}
+
+.factory-graph-edge__track--rail {
+  stroke: rgba(146, 113, 66, 0.96);
+  stroke-width: 12px;
+}
+
+.factory-graph-edge__track--belt {
+  stroke: var(--factory-graph-belt);
+  stroke-width: 8px;
+}
+
+.factory-graph-edge__track--slats {
+  stroke: rgba(255, 220, 167, 0.78);
+  stroke-width: 3px;
+  stroke-dasharray: 2 10;
+  filter: drop-shadow(0 0 4px rgba(247, 198, 108, 0.28));
+  animation: factory-belt-advance 1.05s linear infinite;
+}
+
+.factory-graph-edge__track--slow {
+  animation-duration: 1.6s;
+}
+
+.factory-graph-edge__track--steady {
+  animation-duration: 1.05s;
+}
+
+.factory-graph-edge__track--fast {
+  animation-duration: 0.66s;
+}
+
+.factory-graph-edge__track--selected,
+.factory-graph-canvas .react-flow__edge.selected .factory-graph-edge__track--slats,
+.factory-graph-canvas .react-flow__edge:hover .factory-graph-edge__track--slats {
+  stroke: rgba(255, 235, 194, 0.94);
+}
+
+.factory-graph-canvas .react-flow__edge.selected .factory-graph-edge__track--rail,
+.factory-graph-canvas .react-flow__edge:hover .factory-graph-edge__track--rail {
+  stroke: rgba(214, 156, 67, 0.98);
+}
+
+.factory-graph-canvas .react-flow__edge.selected .factory-graph-edge__track--belt,
+.factory-graph-canvas .react-flow__edge:hover .factory-graph-edge__track--belt {
+  stroke: rgba(32, 23, 15, 0.98);
+}
+
+.factory-graph-edge__interaction {
+  pointer-events: stroke;
+}
+
+.factory-graph-edge__package {
+  --factory-package-fill: #d1973d;
+  --factory-package-ink: #1b1209;
+  pointer-events: none;
+}
+
+.factory-graph-edge__package--ore {
+  --factory-package-fill: #8e7f67;
+  --factory-package-ink: #101010;
+}
+
+.factory-graph-edge__package--heated {
+  --factory-package-fill: #ef8f52;
+  --factory-package-ink: #271208;
+}
+
+.factory-graph-edge__package--plate {
+  --factory-package-fill: #82c4da;
+  --factory-package-ink: #0e1a1f;
+}
+
+.factory-graph-edge__package--cooled {
+  --factory-package-fill: #7bb6d9;
+  --factory-package-ink: #0c1a23;
+}
+
+.factory-graph-edge__package--crate {
+  --factory-package-fill: #d8ab57;
+  --factory-package-ink: #21160a;
+}
+
+.factory-graph-edge__package-shadow {
+  fill: rgba(0, 0, 0, 0.24);
+}
+
+.factory-graph-edge__package-body {
+  fill: var(--factory-package-fill);
+  stroke: rgba(255, 246, 224, 0.18);
+  stroke-width: 1;
+}
+
+.factory-graph-edge__package-straps {
+  fill: none;
+  stroke: color-mix(in srgb, var(--factory-package-ink) 84%, transparent);
+  stroke-width: 1;
+  stroke-linecap: round;
+}
+
+.factory-graph-edge__package-label {
+  fill: color-mix(in srgb, var(--factory-package-ink) 92%, white 4%);
+  font-family: var(--signal-ui-font-ui);
+  font-size: 5px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  line-height: 1;
+  text-transform: uppercase;
+}
+
+@keyframes factory-belt-advance {
+  to {
+    stroke-dashoffset: -24;
+  }
+}
+
+@keyframes factory-status-pulse {
+  0%,
+  100% {
+    box-shadow:
+      0 0 0 1px rgba(255, 255, 255, 0.05),
+      0 0 12px color-mix(in srgb, var(--factory-node-lamp) 40%, transparent);
+    transform: scale(1);
+  }
+
+  50% {
+    box-shadow:
+      0 0 0 1px rgba(255, 255, 255, 0.08),
+      0 0 18px color-mix(in srgb, var(--factory-node-lamp) 68%, transparent);
+    transform: scale(1.08);
+  }
+}
