@@ -1,0 +1,8 @@
+- generic [ref=e10]:
+  - generic [ref=e12]: Live Playground
+  - heading "Tune the shared signal-text variables in-place" [level=2] [ref=e14]
+  - generic [ref=e16]: Controls drive the same class and CSS custom properties used by the showcase samples, so this is a faster way to judge intensity, cadence, and readability than repeatedly editing stylesheet constants and hoping the browser forgives you.
+  - generic [ref=e18]: GRID UPLINK ONLINE
+  - generic [ref=e20]:
+    - text: "Inline preview:"
+    - generic [ref=e21]: SIGNAL FEED LOCKED
