@@ -27,9 +27,9 @@ const meta = {
               Flat. Symmetric. Alive.
             </Typography.Title>
             <Typography.Paragraph style={copyStyle}>
-              This recasts the reference effect as a compact 3x3x3 voxel cube, keeps the flatter
-              Marathon geometry, and swaps hover-triggered glow for a deterministic path that
-              continuously sweeps across the visible faces.
+              This keeps the three-cluster composition from the source effect, flattens the
+              geometry, and swaps hover-triggered glow for a deterministic path that continuously
+              sweeps through the cubes.
             </Typography.Paragraph>
           </Space>
 

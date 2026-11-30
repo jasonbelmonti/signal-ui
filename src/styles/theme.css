@@ -284,7 +284,6 @@ h6.ant-typography {
 }
 
 .marathon-pixel-cube-path__cube {
-  --marathon-cube-path-cube-base-filter: saturate(1) brightness(1);
   position: absolute;
   top: 0;
   left: 0;
@@ -300,13 +299,12 @@ h6.ant-typography {
   transform-origin: center;
   transform-style: preserve-3d;
   will-change: filter, transform;
-  filter: var(--marathon-cube-path-cube-base-filter);
   animation: marathon-cube-path-cube var(--marathon-cube-path-cycle) linear infinite;
   animation-delay: calc(var(--marathon-cube-path-phase) * var(--marathon-cube-path-step-duration) * -1);
 }
 
 .marathon-pixel-cube-path__cube[data-surface="false"] {
-  --marathon-cube-path-cube-base-filter: saturate(0.78) brightness(0.9);
+  filter: saturate(0.78) brightness(0.9);
 }
 
 .marathon-pixel-cube-path__face {
@@ -665,8 +663,8 @@ h6.ant-typography {
   --marathon-loader-grid: 3;
   --marathon-loader-gap: 10px;
   --marathon-loader-cell-size: 46px;
-  --marathon-loader-center-x: -2.5px;
-  --marathon-loader-center-y: -1.5px;
+  --marathon-loader-center-x: calc(var(--marathon-loader-step) * 0.12);
+  --marathon-loader-center-y: calc(var(--marathon-loader-step) * 0.08);
   --marathon-loader-depth-origin: 56px;
   --marathon-loader-step: 56px;
   --marathon-loader-cycle: 2100ms;
@@ -742,8 +740,8 @@ h6.ant-typography {
 
 .marathon-pixel-cube-loader__viewport {
   position: relative;
-  width: 100%;
-  height: 100%;
+  width: var(--marathon-loader-size);
+  height: var(--marathon-loader-size);
   perspective: 980px;
   filter: drop-shadow(0 0 14px rgb(var(--marathon-loader-accent-rgb) / 0.12));
 }
@@ -875,8 +873,6 @@ h6.ant-typography {
 }
 
 .marathon-pixel-cube-loader--mini {
-  --marathon-loader-center-x: 0.5px;
-  --marathon-loader-center-y: -2.5px;
   min-width: 0;
   gap: 0;
   line-height: 0;
@@ -916,7 +912,7 @@ h6.ant-typography {
   }
 
   .marathon-pixel-cube-path__cube {
-    filter: var(--marathon-cube-path-cube-base-filter);
+    filter: none;
     transform: translate3d(
       var(--marathon-cube-path-cube-x),
       var(--marathon-cube-path-cube-y),
@@ -1038,7 +1034,11 @@ h6.ant-typography {
 
   18% {
     transform:
-      translate3d(var(--marathon-loader-center-x), var(--marathon-loader-center-y), 0)
+      translate3d(
+        calc(var(--marathon-loader-center-x) * 1.08),
+        calc(var(--marathon-loader-center-y) * 1.1),
+        0
+      )
       translateZ(calc(var(--marathon-loader-depth-origin) * -1))
       rotateX(-34deg)
       rotateY(50deg);
@@ -1055,7 +1055,11 @@ h6.ant-typography {
 
   62% {
     transform:
-      translate3d(var(--marathon-loader-center-x), var(--marathon-loader-center-y), 0)
+      translate3d(
+        calc(var(--marathon-loader-center-x) * 0.9),
+        calc(var(--marathon-loader-center-y) * 0.92),
+        0
+      )
       translateZ(calc(var(--marathon-loader-depth-origin) * -1))
       rotateX(-27deg)
       rotateY(42deg);
@@ -1220,7 +1224,7 @@ h6.ant-typography {
 @keyframes marathon-cube-path-cube {
   0%,
   100% {
-    filter: var(--marathon-cube-path-cube-base-filter) drop-shadow(0 0 0 rgba(0, 0, 0, 0));
+    filter: drop-shadow(0 0 0 rgba(0, 0, 0, 0));
     transform: translate3d(
         var(--marathon-cube-path-cube-x),
         var(--marathon-cube-path-cube-y),
@@ -1230,8 +1234,7 @@ h6.ant-typography {
   }
 
   4% {
-    filter: var(--marathon-cube-path-cube-base-filter)
-      drop-shadow(0 0 12px rgb(var(--marathon-cube-path-accent-rgb) / 0.16));
+    filter: drop-shadow(0 0 12px rgb(var(--marathon-cube-path-accent-rgb) / 0.16));
     transform: translate3d(
         var(--marathon-cube-path-cube-x),
         calc(var(--marathon-cube-path-cube-y) - 1px),
@@ -1241,8 +1244,7 @@ h6.ant-typography {
   }
 
   8% {
-    filter: var(--marathon-cube-path-cube-base-filter)
-      drop-shadow(0 0 18px rgb(var(--marathon-cube-path-accent-rgb) / 0.24));
+    filter: drop-shadow(0 0 18px rgb(var(--marathon-cube-path-accent-rgb) / 0.24));
     transform: translate3d(
         var(--marathon-cube-path-cube-x),
         calc(var(--marathon-cube-path-cube-y) - 2px),
@@ -1252,8 +1254,7 @@ h6.ant-typography {
   }
 
   14% {
-    filter: var(--marathon-cube-path-cube-base-filter)
-      drop-shadow(0 0 10px rgb(var(--marathon-cube-path-accent-rgb) / 0.14));
+    filter: drop-shadow(0 0 10px rgb(var(--marathon-cube-path-accent-rgb) / 0.14));
     transform: translate3d(
         var(--marathon-cube-path-cube-x),
         calc(var(--marathon-cube-path-cube-y) - 1px),
@@ -1264,7 +1265,7 @@ h6.ant-typography {
 
   20%,
   100% {
-    filter: var(--marathon-cube-path-cube-base-filter) drop-shadow(0 0 0 rgba(0, 0, 0, 0));
+    filter: drop-shadow(0 0 0 rgba(0, 0, 0, 0));
     transform: translate3d(
         var(--marathon-cube-path-cube-x),
         var(--marathon-cube-path-cube-y),
