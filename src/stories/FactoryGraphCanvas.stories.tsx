@@ -19,6 +19,7 @@ import type {
   FactoryGraphEdgeDefinition,
   FactoryGraphNodeDefinition,
 } from "../components/graphCanvasFactory/factoryGraphTypes.js";
+import { FactoryGraphLiveView } from "./graphCanvasFactory/FactoryGraphLiveView.js";
 
 type FactoryGraphStoryArgs = GraphCanvasProps<FactoryGraphNodeDefinition, FactoryGraphEdgeDefinition>;
 
@@ -48,7 +49,7 @@ const factoryNodes: FactoryGraphNodeDefinition[] = [
       title: "Ore Hopper",
     },
     id: "hopper",
-    position: { x: 60, y: 172 },
+    position: { x: 80, y: 214 },
     sourcePosition: Position.Right,
     targetPosition: Position.Left,
     type: FACTORY_GRAPH_NODE_TYPE,
@@ -70,7 +71,7 @@ const factoryNodes: FactoryGraphNodeDefinition[] = [
       title: "Arc Smelter",
     },
     id: "smelter",
-    position: { x: 350, y: 50 },
+    position: { x: 410, y: 42 },
     sourcePosition: Position.Right,
     targetPosition: Position.Left,
     type: FACTORY_GRAPH_NODE_TYPE,
@@ -92,7 +93,7 @@ const factoryNodes: FactoryGraphNodeDefinition[] = [
       title: "Press Array",
     },
     id: "press",
-    position: { x: 680, y: 48 },
+    position: { x: 860, y: 38 },
     selected: true,
     sourcePosition: Position.Right,
     targetPosition: Position.Left,
@@ -115,7 +116,7 @@ const factoryNodes: FactoryGraphNodeDefinition[] = [
       title: "Quench Tank",
     },
     id: "quench",
-    position: { x: 680, y: 290 },
+    position: { x: 860, y: 408 },
     sourcePosition: Position.Right,
     targetPosition: Position.Left,
     type: FACTORY_GRAPH_NODE_TYPE,
@@ -137,7 +138,7 @@ const factoryNodes: FactoryGraphNodeDefinition[] = [
       title: "Vision Gate",
     },
     id: "inspect",
-    position: { x: 1020, y: 170 },
+    position: { x: 1300, y: 206 },
     sourcePosition: Position.Right,
     targetPosition: Position.Left,
     type: FACTORY_GRAPH_NODE_TYPE,
@@ -159,7 +160,7 @@ const factoryNodes: FactoryGraphNodeDefinition[] = [
       title: "Crate Bay",
     },
     id: "pack",
-    position: { x: 1320, y: 170 },
+    position: { x: 1670, y: 206 },
     sourcePosition: Position.Right,
     targetPosition: Position.Left,
     type: FACTORY_GRAPH_NODE_TYPE,
@@ -265,7 +266,7 @@ const meta = {
     className: "factory-graph-canvas",
     edgeTypes,
     edges: factoryEdges,
-    fitViewOptions: { padding: 0.16 },
+    fitViewOptions: { padding: 0.12 },
     miniMapProps: {
       bgColor: "rgba(16, 11, 7, 0.96)",
       maskColor: "rgba(8, 5, 3, 0.76)",
@@ -279,7 +280,7 @@ const meta = {
     showBackground: true,
     showControls: true,
     showMiniMap: true,
-    style: { height: 640 },
+    style: { height: 720 },
   },
   parameters: {
     layout: "fullscreen",
@@ -302,6 +303,17 @@ export default meta;
 type Story = StoryObj<typeof meta>;
 
 export const AssemblyLine: Story = {};
+
+export const LiveDispatch: Story = {
+  render: () => (
+    <FactoryGraphLiveView
+      edgeTypes={edgeTypes}
+      edges={factoryEdges}
+      nodeTypes={nodeTypes}
+      nodes={factoryNodes}
+    />
+  ),
+};
 
 function getMiniMapNodeColor(status: unknown) {
   switch (status as FactoryMachineStatus | undefined) {
@@ -332,7 +344,7 @@ function renderShowcase({
   title: string;
 }) {
   return (
-    <Flex className="factory-graph-story" vertical gap={24} style={{ margin: "0 auto", maxWidth: 1560 }}>
+    <Flex className="factory-graph-story" vertical gap={24} style={{ margin: "0 auto", maxWidth: 1720 }}>
       <Card className="factory-graph-story__hero">
         <Space direction="vertical" size={10}>
           <Typography.Text className="factory-graph-story__eyebrow">{eyebrow}</Typography.Text>

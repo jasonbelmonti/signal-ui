@@ -1,5 +1,5 @@
 import { BaseEdge, getSmoothStepPath } from "@xyflow/react";
-import { useEffect, useId, useMemo, useRef, useState } from "react";
+import { useId, useMemo } from "react";
 import type { EdgeProps } from "@xyflow/react";
 
 import type {
@@ -7,7 +7,7 @@ import type {
   FactoryConveyorSpeed,
   FactoryGraphEdgeDefinition,
 } from "./factoryGraphTypes.js";
-import { getFactoryEdgePackagePoses } from "./getFactoryEdgePackagePose.js";
+import { getFactoryEdgePackagePosesForPath } from "./getFactoryEdgePackagePose.js";
 
 function joinClassNames(...classNames: Array<string | false | null | undefined>) {
   return classNames.filter(Boolean).join(" ");
@@ -59,8 +59,7 @@ export function FactoryGraphEdge({
   targetY,
 }: EdgeProps<FactoryGraphEdgeDefinition>) {
   const edgeInstanceId = useId();
-  const trackRef = useRef<SVGPathElement | null>(null);
-  const markerId = `factory-graph-crate-${encodeMarkerIdPart(edgeInstanceId)}-${encodeMarkerIdPart(id)}`;
+  const markerId = `factory-graph-coupler-${encodeMarkerIdPart(edgeInstanceId)}-${encodeMarkerIdPart(id)}`;
   const [path, labelX, labelY] = getSmoothStepPath({
     borderRadius: 22,
     offset: 24,
@@ -72,26 +71,10 @@ export function FactoryGraphEdge({
     targetY,
   });
   const packages = data?.packages ?? [];
-  const packageSignature = useMemo(
-    () =>
-      packages
-        .map((pkg) => `${pkg.id}:${pkg.kind ?? "default"}:${pkg.label ?? ""}:${pkg.progress}`)
-        .join("|"),
-    [packages],
+  const packagePoses = useMemo(
+    () => getFactoryEdgePackagePosesForPath(path, packages),
+    [path, packages],
   );
-  const [packagePoses, setPackagePoses] = useState(() =>
-    trackRef.current ? getFactoryEdgePackagePoses(trackRef.current, packages) : [],
-  );
-
-  useEffect(() => {
-    if (!trackRef.current) {
-      setPackagePoses([]);
-      return;
-    }
-
-    setPackagePoses(getFactoryEdgePackagePoses(trackRef.current, packages));
-  }, [packageSignature, path, packages]);
-
   const edgeLabel = data?.cargo ? `${data?.label ?? label ?? "lane"} ${data.cargo}` : data?.label ?? label;
 
   return (
@@ -103,26 +86,17 @@ export function FactoryGraphEdge({
           markerUnits="userSpaceOnUse"
           markerWidth="12"
           orient="auto"
-          refX="10.5"
+          refX="6.5"
           refY="6"
           viewBox="0 0 12 12"
         >
-          <rect
-            fill={selected ? "#f7c66c" : "#d1973d"}
-            height="8"
-            rx="1.5"
-            stroke="#21160a"
-            strokeWidth="1"
-            width="8"
-            x="2"
-            y="2"
-          />
-          <path d="M 3.2 6 H 8.8" stroke="#21160a" strokeWidth="1" />
+          <circle cx="6" cy="6" fill="#18100b" r="4.5" stroke={selected ? "#f7c66c" : "#d1973d"} strokeWidth="1.2" />
+          <circle cx="6" cy="6" fill={selected ? "#f7c66c" : "#c58d39"} r="1.7" />
         </marker>
       </defs>
 
       <path className="factory-graph-edge__track factory-graph-edge__track--shadow" d={path} />
-      <path className="factory-graph-edge__track factory-graph-edge__track--rail" d={path} ref={trackRef} />
+      <path className="factory-graph-edge__track factory-graph-edge__track--rail" d={path} />
       <path className="factory-graph-edge__track factory-graph-edge__track--belt" d={path} />
       <path
         className={joinClassNames(
