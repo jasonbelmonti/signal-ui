@@ -1,0 +1,26 @@
+[17:20:05.306] [INFO] storybook v10.2.16
+[17:20:05.650] [DEBUG] Getting package.json info for /Users/jasonbelmonti/Documents/Development/signal-ui/.worktrees/pr-51-review/package.json...
+[17:20:06.046] [INFO] Starting...
+[17:20:06.073] [WARN] No story files found for the specified pattern: src/**/*.mdx
+[17:20:06.316] [DEBUG] Starting preview..
+[17:20:06.334] [INFO] Addon-docs: using MDX3
+[17:20:06.350] [INFO] Using implicit CSS loaders
+[17:20:06.356] [INFO] Using default Webpack5 setup
+[17:20:06.763] [DEBUG] Using tsconfig paths for react-docgen
+[17:20:13.880] [WARN] Force closed preview build
+[17:20:13.881] [ERROR] [38;2;241;97;97mError: listen EADDRINUSE: address already in use :::6007[39m
+    at Server.setupListenHandle [as _listen2] (node:net:1940:16)
+    at listenInCluster (node:net:1997:12)
+    at Server.listen (node:net:2102:7)
+    at _Polka.listen (file://./node_modules/storybook/dist/core-server/index.js:6494:110)
+    at file://./node_modules/storybook/dist/core-server/index.js:7305:39
+    at new Promise (<anonymous>)
+    at storybookDevServer (file://./node_modules/storybook/dist/core-server/index.js:7304:19)
+    at process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+    at async buildOrThrow (file://./node_modules/storybook/dist/core-server/index.js:4506:12)
+    at async buildDevStandalone (file://./node_modules/storybook/dist/core-server/index.js:7710:41)
+    at async withTelemetry (file://./node_modules/storybook/dist/_node-chunks/chunk-CSGMAQQ4.js:218:12)
+    at async dev (file://./node_modules/storybook/dist/bin/core.js:2734:3)
+    at async _Command.<anonymous> (file://./node_modules/storybook/dist/bin/core.js:2804:92)
+[17:20:13.884] [WARN] Broken build, fix the error above.
+You may need to refresh the browser.
