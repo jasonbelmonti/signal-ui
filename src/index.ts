@@ -13,6 +13,9 @@ export type {
   PanelCutCorner,
   PanelCutCornerPlacement,
   PanelCutCornerPreset,
+  PanelPixelRevealBlendMode,
+  PanelPixelRevealTone,
+  PanelPixelRevealVariance,
   PanelProps,
 } from "./components/Panel";
 export { PixelCubePath } from "./components/PixelCubePath";
