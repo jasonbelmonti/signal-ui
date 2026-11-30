@@ -53,6 +53,7 @@
     "@fontsource/oxanium": "5.2.8",
     "@react-three/fiber": "9.5.0",
     "@xyflow/react": "^12.10.1",
+    "paper": "^0.12.18",
     "three": "0.183.2"
   },
   "peerDependencies": {

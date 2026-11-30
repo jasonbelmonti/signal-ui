@@ -35,16 +35,17 @@ export function useSignalButtonCanvas({
       return;
     }
 
-    const rect = canvas.getBoundingClientRect();
+    const width = Math.round(canvas.clientWidth || canvas.offsetWidth || 0);
+    const height = Math.round(canvas.clientHeight || canvas.offsetHeight || 0);
 
-    if (rect.width <= 0 || rect.height <= 0) {
+    if (width <= 0 || height <= 0) {
       return;
     }
 
     const pixelDensity = pulseBurst > 0 ? 8 : 6;
-    const pixelSize = clamp(Math.round(rect.height / pixelDensity), 3, 8);
-    const cols = Math.max(1, Math.ceil(rect.width / pixelSize));
-    const rows = Math.max(1, Math.ceil(rect.height / pixelSize));
+    const pixelSize = clamp(Math.round(height / pixelDensity), 3, 8);
+    const cols = Math.max(1, Math.ceil(width / pixelSize));
+    const rows = Math.max(1, Math.ceil(height / pixelSize));
 
     const ctx = getCanvasContext(canvas, cols, rows);
 

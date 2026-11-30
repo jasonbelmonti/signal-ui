@@ -87,10 +87,28 @@ export function SignalButtonEffectsScene() {
           <Space direction="vertical" size={18} style={{ width: "100%" }}>
             <Typography.Paragraph style={copyStyle}>
               Fills like a cache meter, wakes every pixel into a solid prize state, then throws
-              fast concentric pulse rings across the surface before settling into a calmer
-              confirmation color.
+              segmented rings and flat burst shards outside the control before settling into a
+              calmer confirmation color.
             </Typography.Paragraph>
             <LootBoxSignalButton />
+          </Space>
+        </Card>
+
+        <Card
+          title="Vector Burst Payoff"
+          style={{
+            ...cardStyle,
+            borderColor: "rgba(84, 236, 255, 0.46)",
+            background:
+              "linear-gradient(135deg, rgba(84, 236, 255, 0.14), transparent 38%), linear-gradient(180deg, rgba(255, 255, 255, 0.03), transparent 52%), rgba(10, 10, 10, 0.96)",
+          }}
+        >
+          <Space direction="vertical" size={18} style={{ width: "100%" }}>
+            <Typography.Paragraph style={copyStyle}>
+              Same reward loop, but tuned to judge the new Paper.js overlay in isolation: broad
+              shards leave the surface and segmented rings keep the hit readable at normal scale.
+            </Typography.Paragraph>
+            <VectorBurstSignalButton />
           </Space>
         </Card>
 
@@ -183,6 +201,7 @@ function LootBoxSignalButton() {
       edgeWidth={30}
       fillPercent={effectState.fillPercent}
       icon={<GiftOutlined />}
+      payoffEffect="vector-burst"
       pulseBurst={effectState.pulseBurst}
       rewardColor="#54ecff"
       size="large"
@@ -254,6 +273,7 @@ function HoldToTriggerSignalButton() {
           onPointerUp={(event) => {
             releaseHold(event);
           }}
+          payoffEffect="vector-burst"
           pulseBurst={visualState.pulseBurst}
           rewardColor="#54ecff"
           size="large"
@@ -277,6 +297,44 @@ function HoldToTriggerSignalButton() {
         </Button>
       </Flex>
     </Space>
+  );
+}
+
+function VectorBurstSignalButton() {
+  const [effectState, setEffectState] = useState<LootBoxEffectState>(() => getLootBoxEffectState(1450));
+
+  useEffect(() => {
+    const startedAt = performance.now();
+    const intervalId = window.setInterval(() => {
+      const cycleMs = 2300;
+      const elapsedMs = (performance.now() - startedAt) % cycleMs;
+      const nextState = getLootBoxEffectState(Math.min(2399, elapsedMs + 450));
+
+      startTransition(() => {
+        setEffectState(nextState);
+      });
+    }, 70);
+
+    return () => {
+      window.clearInterval(intervalId);
+    };
+  }, []);
+
+  return (
+    <SignalButton
+      block
+      cooldownPercent={effectState.cooldownPercent}
+      edgeWidth={30}
+      fillPercent={effectState.fillPercent}
+      icon={<ThunderboltOutlined />}
+      payoffEffect="vector-burst"
+      pulseBurst={effectState.pulseBurst}
+      rewardColor="#54ecff"
+      size="large"
+      wakePercent={effectState.wakePercent}
+    >
+      Discharge Cache
+    </SignalButton>
   );
 }
 

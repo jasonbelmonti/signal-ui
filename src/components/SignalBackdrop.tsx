@@ -2,6 +2,7 @@ import { Canvas } from "@react-three/fiber";
 
 import { joinClassNames } from "../utils/joinClassNames.js";
 import { SignalBackdropContourScene } from "./signalBackdrop/SignalBackdropContourScene.js";
+import { SignalBackdropVectorSurface } from "./signalBackdrop/SignalBackdropVectorSurface.js";
 import type { SignalBackdropProps, SignalBackdropStyle } from "./signalBackdrop/types.js";
 import { useBackdropRenderState } from "./signalBackdrop/useBackdropRenderState.js";
 
@@ -68,14 +69,8 @@ export function SignalBackdrop({
         aria-hidden="true"
         className="signal-ui-signal-backdrop__viewport"
       >
-        <Canvas
-          camera={{ fov: 34, position: [0, 5.8, 9.4] }}
-          dpr={canvasDpr}
-          frameloop={renderAnimated ? "always" : "demand"}
-          gl={{ alpha: true, antialias: false, powerPreference: "low-power" }}
-          style={{ width: "100%", height: "100%" }}
-        >
-          <SignalBackdropContourScene
+        {variant === "vector" ? (
+          <SignalBackdropVectorSurface
             animated={renderAnimated}
             density={density}
             focusPoint={focusPoint}
@@ -83,7 +78,24 @@ export function SignalBackdrop({
             telemetry={telemetry}
             tone={tone}
           />
-        </Canvas>
+        ) : (
+          <Canvas
+            camera={{ fov: 34, position: [0, 5.8, 9.4] }}
+            dpr={canvasDpr}
+            frameloop={renderAnimated ? "always" : "demand"}
+            gl={{ alpha: true, antialias: false, powerPreference: "low-power" }}
+            style={{ width: "100%", height: "100%" }}
+          >
+            <SignalBackdropContourScene
+              animated={renderAnimated}
+              density={density}
+              focusPoint={focusPoint}
+              seed={seed}
+              telemetry={telemetry}
+              tone={tone}
+            />
+          </Canvas>
+        )}
       </div>
     </div>
   );

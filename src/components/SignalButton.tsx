@@ -3,6 +3,7 @@ import type { CSSProperties, ReactNode } from "react";
 import { useRef } from "react";
 
 import type { SignalButtonProps } from "./signalButton/types.js";
+import { SignalButtonPayoffOverlay } from "./signalButton/SignalButtonPayoffOverlay.js";
 import { useSignalButtonCanvas } from "./signalButton/useSignalButtonCanvas.js";
 import {
   blendChannels,
@@ -15,7 +16,11 @@ import {
   toneClassName,
 } from "./signalButton/utils.js";
 
-export type { SignalButtonProps, SignalButtonTone } from "./signalButton/types.js";
+export type {
+  SignalButtonPayoffEffect,
+  SignalButtonProps,
+  SignalButtonTone,
+} from "./signalButton/types.js";
 
 type SignalButtonStyle = CSSProperties & {
   "--signal-ui-signal-button-accent-rgb"?: string;
@@ -42,6 +47,7 @@ export function SignalButton({
   edgeWidth = 24,
   fillPercent = 64,
   icon,
+  payoffEffect = "none",
   pulseBurst = 0,
   rewardColor,
   style,
@@ -93,6 +99,13 @@ export function SignalButton({
         <span className="signal-ui-signal-button__sheen" />
       </span>
       <span className="signal-ui-signal-button__label">{renderSignalContent(icon, children)}</span>
+      <SignalButtonPayoffOverlay
+        accentChannels={accentChannels}
+        disabled={buttonProps.disabled}
+        effect={payoffEffect}
+        pulseBurst={resolvedPulseBurst}
+        rewardChannels={rewardChannels}
+      />
     </Button>
   );
 }

@@ -43,7 +43,7 @@ const meta = {
     },
     variant: {
       control: "select",
-      options: ["contour"],
+      options: ["contour", "vector"],
     },
   },
   tags: ["autodocs"],
@@ -68,6 +68,18 @@ export const VioletTone: Story = {
   },
 };
 
+export const VectorField: Story = {
+  args: {
+    density: "medium",
+    telemetry: {
+      activity: 0.46,
+      alert: 0.14,
+      focus: 0.58,
+    },
+    variant: "vector",
+  },
+};
+
 export const FullBleedSurface: Story = {
   args: {
     density: "high",
@@ -86,6 +98,17 @@ export const FullBleedSurface: Story = {
 
 function SignalBackdropPreview(args: SignalBackdropProps) {
   const [focusPoint, setFocusPoint] = useState<SignalBackdropFocusPoint | undefined>();
+  const isVector = args.variant === "vector";
+  const accentLabel = isVector ? "Paper.js environmental layer" : "Three.js environmental layer";
+  const heroDescription = isVector
+    ? "Vector Signal Field shifts the backdrop from 3D terrain to planar instrumentation: broad flat plates, reticle rings, contour lanes, and a scanning beam that responds to pointer focus without turning the whole surface into soup."
+    : "Contour Lattice Field keeps the orthogonal, bare-shell language from the diagnostics radar but stretches it into a quieter atmospheric surface. Motion lives in the terrain, sparse telemetry points, and slow sweep lines instead of a hero object demanding attention.";
+  const componentApiCopy = isVector
+    ? "`SignalBackdrop` can now run a seeded `vector` variant for flatter 2D environmental motion, keeping the same `tone`, `density`, `telemetry`, and `focusPoint` hooks while trading terrain depth for procedural instrumentation."
+    : "`SignalBackdrop` ships with a seeded `contour` variant plus `tone`, `density`, `telemetry`, and `focusPoint` hooks so host apps can keep the composition stable while nudging it with live metrics and user motion.";
+  const telemetryCopy = isVector
+    ? "Higher activity speeds up the scan pass and contour agitation. Focus steers the reticle anchor and deepens the local pull on the lanes. Alert wakes up the warning stripe instead of repainting the whole screen emergency orange."
+    : "Higher activity increases contour agitation and point drift. Alert adds brief amber contamination while focus deepens the local pressure well without turning the whole screen into a siren.";
 
   return (
     <div
@@ -123,9 +146,9 @@ function SignalBackdropPreview(args: SignalBackdropProps) {
 
         <div style={heroWrapStyle}>
           <SignalHeaderLockup
-            accentLabel="Three.js environmental layer"
+            accentLabel={accentLabel}
             accentTone={args.tone === "violet" ? "violet" : "primary"}
-            description="Contour Lattice Field keeps the orthogonal, bare-shell language from the diagnostics radar but stretches it into a quieter atmospheric surface. Motion lives in the terrain, sparse telemetry points, and slow sweep lines instead of a hero object demanding attention."
+            description={heroDescription}
             eyebrow="Signal Backdrop"
             title="Fullscreen motion texture with a nervous system"
             titleFont={args.tone === "violet" ? "display-secondary" : "display"}
@@ -163,11 +186,7 @@ function SignalBackdropPreview(args: SignalBackdropProps) {
                 tone={args.tone}
                 value={formatTelemetryValue(args.telemetry?.alert, "contamination")}
               />
-              <Typography.Paragraph style={copyStyle}>
-                Higher activity increases contour agitation and point drift. Alert adds brief amber
-                contamination while focus deepens the local pressure well without turning the whole
-                screen into a siren.
-              </Typography.Paragraph>
+              <Typography.Paragraph style={copyStyle}>{telemetryCopy}</Typography.Paragraph>
             </Space>
           </Panel>
 
@@ -197,11 +216,7 @@ function SignalBackdropPreview(args: SignalBackdropProps) {
           >
             <Space direction="vertical" size={12} style={{ width: "100%" }}>
               <Typography.Text style={eyebrowStyle}>Initial surface</Typography.Text>
-              <Typography.Paragraph style={copyStyle}>
-                `SignalBackdrop` ships with a seeded `contour` variant plus `tone`, `density`,
-                `telemetry`, and `focusPoint` hooks so host apps can keep the composition stable
-                while nudging it with live metrics and user motion.
-              </Typography.Paragraph>
+              <Typography.Paragraph style={copyStyle}>{componentApiCopy}</Typography.Paragraph>
             </Space>
           </Panel>
         </Flex>

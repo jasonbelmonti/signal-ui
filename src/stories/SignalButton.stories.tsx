@@ -14,6 +14,7 @@ const meta = {
     cooldownPercent: 0,
     edgeWidth: 24,
     fillPercent: 68,
+    payoffEffect: "none",
     pulseBurst: 0,
     rewardColor: "#58e6ff",
     size: "large",
@@ -68,6 +69,10 @@ const meta = {
         step: 1,
       },
     },
+    payoffEffect: {
+      control: "inline-radio",
+      options: ["none", "vector-burst"],
+    },
   },
   tags: ["autodocs"],
   render: (args) => (
@@ -76,8 +81,8 @@ const meta = {
         <Space direction="vertical" size={18} style={{ width: "100%" }}>
           <Typography.Paragraph style={copyStyle}>
             Tweak the exported surface directly from Controls to inspect fill, wake-up, pulse, and
-            cooldown layers. Composed interaction recipes and effect studies now live under
-            `Recipes` and `Lab` so this entry stays focused on the component API.
+            cooldown layers. `vector-burst` adds a Paper.js payoff overlay driven by the existing
+            `pulseBurst` signal so you can judge whether geometry leaving the button earns its keep.
           </Typography.Paragraph>
           <div style={{ maxWidth: 420 }}>
             <SignalButton {...args} icon={<ThunderboltOutlined />}>

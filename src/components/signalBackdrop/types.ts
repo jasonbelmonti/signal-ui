@@ -1,6 +1,6 @@
 import type { ComponentPropsWithoutRef, CSSProperties } from "react";
 
-export type SignalBackdropVariant = "contour";
+export type SignalBackdropVariant = "contour" | "vector";
 export type SignalBackdropTone = "primary" | "violet";
 export type SignalBackdropDensity = "low" | "medium" | "high";
 

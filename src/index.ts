@@ -31,6 +31,7 @@ export { SignalHeaderLockup } from "./components/SignalHeaderLockup.js";
 export { SignalProgressMeter } from "./components/SignalProgressMeter.js";
 export { SignalProgressPanel } from "./components/SignalProgressPanel.js";
 export { SignalStatusTag } from "./components/SignalStatusTag.js";
+export { SignalVectorAccent } from "./components/SignalVectorAccent.js";
 export type {
   HashCubeProps,
   HashCubeTone,
@@ -73,7 +74,11 @@ export type {
   SignalChatPrompt,
   SignalChatProps,
 } from "./components/SignalChat.js";
-export type { SignalButtonProps, SignalButtonTone } from "./components/SignalButton.js";
+export type {
+  SignalButtonPayoffEffect,
+  SignalButtonProps,
+  SignalButtonTone,
+} from "./components/SignalButton.js";
 export type {
   SignalEmptyStateProps,
   SignalEmptyStateTone,
@@ -101,6 +106,12 @@ export type {
   SignalStatusTagProps,
   SignalStatusTagTone,
 } from "./components/SignalStatusTag.js";
+export type {
+  SignalVectorAccentIntensity,
+  SignalVectorAccentProps,
+  SignalVectorAccentTone,
+  SignalVectorAccentVariant,
+} from "./components/SignalVectorAccent.js";
 export { PixelCubePath } from "./components/PixelCubePath.js";
 export { PixelCubeLoader } from "./components/PixelCubeLoader.js";
 export { SignalWireframe } from "./components/SignalWireframe.js";
