@@ -22,6 +22,7 @@ export { SignalChat } from "./components/SignalChat.js";
 export { SignalButton } from "./components/SignalButton.js";
 export { SignalEmptyState } from "./components/SignalEmptyState.js";
 export { SignalHeaderLockup } from "./components/SignalHeaderLockup.js";
+export { SignalPhaseIndicator } from "./components/SignalPhaseIndicator.js";
 export { SignalProgressMeter } from "./components/SignalProgressMeter.js";
 export { SignalProgressPanel } from "./components/SignalProgressPanel.js";
 export { SignalStatusTag } from "./components/SignalStatusTag.js";
@@ -78,6 +79,11 @@ export type {
   SignalHeaderLockupTitleLevel,
   SignalHeaderLockupTone,
 } from "./components/SignalHeaderLockup.js";
+export type {
+  SignalPhaseIndicatorPhase,
+  SignalPhaseIndicatorProps,
+  SignalPhaseIndicatorTone,
+} from "./components/SignalPhaseIndicator.js";
 export type {
   SignalProgressMeterProps,
   SignalProgressMeterTone,
