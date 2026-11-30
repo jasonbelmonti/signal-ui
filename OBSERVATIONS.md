@@ -13,6 +13,7 @@
 - If a visual effect is intended to carry the aesthetic, the default treatment needs to be visibly legible without requiring users to hunt for it.
 - For textured signal text, clipped grain/raster needs to be visible at normal viewing scale; ultra-fine noise disappears even when the animation is technically present.
 - Requested work items should include materially verifiable success criteria, ideally commands, named stories, or clearly observable UI states.
+- For architecture/codebase inspections, user prefers concrete findings scoped to reusable package-level abstractions and wants app-specific code filtered out.
 - User is exploring whether vivid purple should exist as a contrast accent to the highlight lime, with a preference for preserving core semantic tokens unless the new hue earns a distinct role.
 - User is interested in optional 45 degree panel corner treatments, especially either a bold accent triangle or a clipped/notched corner to add diagonal rhythm without changing every surface by default.
 - User prefers stylized treatments to have named presets when possible so the system can stay consistent without requiring repeated hand-tuning of low-level props.
