@@ -6,7 +6,7 @@ import type { Group, Mesh, MeshBasicMaterial } from "three";
 
 import { signalPalette } from "../theme/signalTheme.js";
 
-export type SignalWireframeTone = "primary" | "violet";
+export type SignalWireframeTone = "primary" | "violet" | "warning";
 
 type SignalWireframeStyle = CSSProperties &
   Record<`--signal-ui-signal-wireframe-${string}`, string | number>;
@@ -16,8 +16,11 @@ type SignalWireframeBaseProps = Omit<
   "aria-hidden" | "aria-label" | "children" | "role" | "style"
 > & {
   animated?: boolean;
+  dpr?: number | [number, number];
   detail?: string;
   height?: number;
+  intensity?: number;
+  motionScale?: number;
   showLegend?: boolean;
   style?: SignalWireframeStyle;
   title?: string;
@@ -67,6 +70,8 @@ type TrailPiece = {
 type TraceBeamProps = {
   animated: boolean;
   color: string;
+  intensity: number;
+  motionScale: number;
   offset: number;
   path: Vector3[];
   speed: number;
@@ -116,15 +121,19 @@ const latticeData = createLatticeData();
 const toneClassName: Record<SignalWireframeTone, string | undefined> = {
   primary: undefined,
   violet: "signal-ui-signal-wireframe--violet",
+  warning: "signal-ui-signal-wireframe--warning",
 };
 const upAxis = new Vector3(0, 1, 0);
 
 export function SignalWireframe({
   animated = true,
   className,
+  dpr = [1, 2],
   detail = "orthogonal beam lattice",
   height = 420,
+  intensity = 1,
   label,
+  motionScale = 1,
   showLegend = true,
   style,
   title = "wire trace field",
@@ -154,12 +163,17 @@ export function SignalWireframe({
       <div aria-hidden="true" className="signal-ui-signal-wireframe__viewport">
         <Canvas
           camera={{ fov: 34, position: [0, 0.4, 10.25] }}
-          dpr={[1, 2]}
+          dpr={dpr}
           frameloop={animated ? "always" : "demand"}
           gl={{ alpha: true, antialias: true, powerPreference: "high-performance" }}
           style={{ width: "100%", height: "100%" }}
         >
-          <SignalWireframeScene animated={animated} tone={tone} />
+          <SignalWireframeScene
+            animated={animated}
+            intensity={Math.max(0, Math.min(1, intensity))}
+            motionScale={Math.max(0, motionScale)}
+            tone={tone}
+          />
         </Canvas>
       </div>
 
@@ -178,9 +192,13 @@ export function SignalWireframe({
 
 function SignalWireframeScene({
   animated,
+  intensity,
+  motionScale,
   tone,
 }: {
   animated: boolean;
+  intensity: number;
+  motionScale: number;
   tone: SignalWireframeTone;
 }) {
   const sceneRef = useRef<Group | null>(null);
@@ -191,6 +209,15 @@ function SignalWireframeScene({
         base: "#6d2fd0",
         node: "#d7b8ff",
         tail: "#7d55d7",
+      };
+    }
+
+    if (tone === "warning") {
+      return {
+        accent: signalPalette.warning,
+        base: "#9f5a17",
+        node: "#ffe3bd",
+        tail: "#c7761b",
       };
     }
 
@@ -209,7 +236,7 @@ function SignalWireframeScene({
       return;
     }
 
-    const drift = animated ? clock.getElapsedTime() : 2.4;
+    const drift = animated ? clock.getElapsedTime() * motionScale : 2.4;
     scene.rotation.x = -0.55 + Math.sin(drift * 0.25) * 0.04;
     scene.rotation.y = -0.76 + Math.cos(drift * 0.18) * 0.08 + drift * (animated ? 0.1 : 0);
     scene.rotation.z = -0.2 + Math.sin(drift * 0.16) * 0.025;
@@ -228,7 +255,7 @@ function SignalWireframeScene({
               itemSize={3}
             />
           </bufferGeometry>
-          <lineBasicMaterial color={toneColors.base} opacity={0.34} transparent />
+          <lineBasicMaterial color={toneColors.base} opacity={0.34 * intensity} transparent />
         </lineSegments>
 
         {latticeData.nodes.map((node, index) => {
@@ -241,7 +268,7 @@ function SignalWireframeScene({
                 blending={AdditiveBlending}
                 color={isSurface ? toneColors.node : toneColors.base}
                 depthWrite={false}
-                opacity={isSurface ? 0.9 : 0.45}
+                opacity={(isSurface ? 0.9 : 0.45) * intensity}
                 toneMapped={false}
                 transparent
               />
@@ -252,6 +279,8 @@ function SignalWireframeScene({
         <TraceBeam
           animated={animated}
           color={toneColors.accent}
+          intensity={intensity}
+          motionScale={motionScale}
           offset={0}
           path={latticeData.tracePaths[0]!}
           speed={1.08}
@@ -260,6 +289,8 @@ function SignalWireframeScene({
         <TraceBeam
           animated={animated}
           color={toneColors.node}
+          intensity={intensity}
+          motionScale={motionScale}
           offset={0.31}
           path={latticeData.tracePaths[1]!}
           speed={0.94}
@@ -268,6 +299,8 @@ function SignalWireframeScene({
         <TraceBeam
           animated={animated}
           color={toneColors.accent}
+          intensity={intensity}
+          motionScale={motionScale}
           offset={0.64}
           path={latticeData.tracePaths[2]!}
           speed={0.86}
@@ -278,7 +311,16 @@ function SignalWireframeScene({
   );
 }
 
-function TraceBeam({ animated, color, offset, path, speed, tailColor }: TraceBeamProps) {
+function TraceBeam({
+  animated,
+  color,
+  intensity,
+  motionScale,
+  offset,
+  path,
+  speed,
+  tailColor,
+}: TraceBeamProps) {
   const coreHeadRef = useRef<Mesh | null>(null);
   const glowHeadRef = useRef<Mesh | null>(null);
   const segmentRefs = useRef<Array<Mesh | null>>([]);
@@ -298,7 +340,8 @@ function TraceBeam({ animated, color, offset, path, speed, tailColor }: TraceBea
       return;
     }
 
-    const drift = animated ? clock.getElapsedTime() : 1.95 + offset * 2.3;
+    const elapsed = clock.getElapsedTime() * motionScale;
+    const drift = animated ? elapsed : 1.95 + offset * 2.3;
     const activeDistance = (drift * speed * 4.2 + offset * pathData.totalLength) % pathData.totalLength;
     const trailStart = Math.max(0, activeDistance - 4.8);
     const pieces = extractTrailPieces(pathData, trailStart, activeDistance);
@@ -326,7 +369,7 @@ function TraceBeam({ animated, color, offset, path, speed, tailColor }: TraceBea
       const material = mesh.material as MeshBasicMaterial;
       const beamMix = index / Math.max(1, pieces.length - 1);
       material.color.copy(tailBeamColor).lerp(beamColor, 1 - beamMix * 0.75);
-      material.opacity = MathUtils.lerp(0.16, 0.74, 1 - beamMix);
+      material.opacity = MathUtils.lerp(0.16, 0.74, 1 - beamMix) * intensity;
     });
 
     headPosition.copy(samplePointAlongPath(pathData, activeDistance));
@@ -334,17 +377,17 @@ function TraceBeam({ animated, color, offset, path, speed, tailColor }: TraceBea
     glowHead.position.copy(headPosition);
 
     const pulse = animated
-      ? 0.88 + Math.sin(clock.getElapsedTime() * 8.5 + offset * Math.PI * 2) * 0.12
+      ? 0.88 + Math.sin(elapsed * 8.5 + offset * Math.PI * 2) * 0.12
       : 0.92;
     coreHead.scale.setScalar(pulse);
     glowHead.scale.setScalar(1.1 + pulse * 0.8);
 
     const coreMaterial = coreHead.material as MeshBasicMaterial;
     const glowMaterial = glowHead.material as MeshBasicMaterial;
-    coreMaterial.opacity = 0.95;
+    coreMaterial.opacity = 0.95 * intensity;
     glowMaterial.opacity = animated
-      ? 0.22 + Math.sin(clock.getElapsedTime() * 7.6 + offset) * 0.08
-      : 0.2;
+      ? (0.22 + Math.sin(elapsed * 7.6 + offset) * 0.08) * intensity
+      : 0.2 * intensity;
   });
 
   return (

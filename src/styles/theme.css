@@ -16,6 +16,7 @@
   --signal-ui-accent-violet-rgb: 159 77 255;
   --signal-ui-field-violet: #9f4dff;
   --signal-ui-warning: #ff9b2f;
+  --signal-ui-warning-rgb: 255 155 47;
   --signal-ui-error: #f24723;
   --signal-ui-font-ui: "Azeret Mono", "SFMono-Regular", "Menlo", monospace;
   --signal-ui-font-display: "Oxanium", "Azeret Mono", sans-serif;
@@ -2838,6 +2839,10 @@ h6.ant-typography {
 
 .signal-ui-signal-wireframe--violet {
   --signal-ui-signal-wireframe-accent-rgb: var(--signal-ui-accent-violet-rgb);
+}
+
+.signal-ui-signal-wireframe--warning {
+  --signal-ui-signal-wireframe-accent-rgb: var(--signal-ui-warning-rgb);
 }
 
 .signal-ui-signal-wireframe::before {
